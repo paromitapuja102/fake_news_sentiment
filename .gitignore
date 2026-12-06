@@ -1,0 +1,15 @@
+
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Sensitive information
+.env
+
+# Database files
+*.db
+
+# Uploaded user files
+static/uploads/*
