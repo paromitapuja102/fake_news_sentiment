@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News & Sentiment Analyzer</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+<style>
+@keyframes color {
+  0% { 
+    background-position:0 50%; 
+  }
+  50% { 
+    background-position:100% 50%; 
+  }
+  100% { 
+    background-position:0 50%; 
+  }
+}
+
+body{
+  margin:0;
+  padding:0;
+  height:100vh;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.main-container{
+  height:100vh;
+  width:100%;
+  background: linear-gradient(45deg,#d2001a,#7462ff,#f48e21,#23d5ab);
+  background-size: 300% 300%;
+  animation: color 12s ease-in-out infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  padding:40px;
+  width:600px;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  text-align:center;
+  color:white;
+}
+
+.card h1{
+  margin-bottom:30px;
+  font-weight:bold;
+}
+
+form{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+textarea{
+  padding:15px;
+  border:none;
+  border-radius:10px;
+  resize:none;
+  font-size:16px;
+  outline:none;
+}
+
+textarea:focus{
+  box-shadow:0 0 10px white;
+}
+
+.btn{
+  padding:12px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  font-weight:bold;
+  background:black;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#c83d3d;
+  transform:scale(1.05);
+}
+
+.result{
+  margin-top:25px;
+  padding:15px;
+  background:rgb(201, 156, 156);
+  border-radius:10px;
+}
+</style>
+
+<body>
+
+<div class="main-container">
+
+  <div class="">
+
+    <h1 style="font-weight:bold;">Fake News & Sentiment Analysis</h1>
+
+    <form action="/predict" method="post">
+        <textarea name="news" rows="6"
+            placeholder="Enter news text here..." required></textarea>
+
+        <button type="submit" class="btn">Analyze</button>
+    </form>
+
+    {% if fake_result %}
+    <div class="result">
+      <h4>News Prediction using Logistic Regression:{{ fake_result }}</h4>
+      <h4>Sentiment using Logistic Regression:{{ sentiment_result }}</h4>
+      <h4>News Prediction using SVM:{{ fake_result_svm }}</h4>
+      <h4>Sentiment using SVM:{{ sentiment_result_svm }}</h4>
+   </div>
+    {% endif %}
+
+  </div>
+
+</div>
+
+</body>
+</html>

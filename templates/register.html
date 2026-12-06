@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register</title>
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<style>
+@keyframes color {
+  0% { background-position:0 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0 50%; }
+}
+
+body{
+  margin:0;
+  padding:0;
+  height:100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(45deg,#d2001a,#7462ff,#f48e21,#23d5ab);
+  background-size:300% 300%;
+  animation: color 12s ease-in-out infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.form{
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  padding:40px;
+  width:400px;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  text-align:center;
+}
+
+.form h2{
+  color:white;
+  margin-bottom:25px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+form{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.form-control{
+  border:none;
+  border-radius:8px;
+  padding:12px;
+}
+
+.form-control:focus{
+  box-shadow:0 0 10px white;
+}
+
+.btn{
+  width:100%;
+  margin-top:10px;
+  padding:10px;
+  border-radius:30px;
+  background:black;
+  color:white;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#222;
+  transform:scale(1.05);
+}
+
+.form p{
+  margin-top:15px;
+  color:white;
+}
+
+.form a{
+  color:#fff;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.form a:hover{
+  text-decoration:underline;
+}
+
+.msg{
+  min-height:20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="form">
+    <form action="/register" method="post">
+        <h2>Registration</h2>
+        <p class="msg text-dark">{{ msg }}</p>
+
+        <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+        <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+        <input type="password" name="password" class="form-control" placeholder="Password" required>
+        <input type="password" name="cpassword" class="form-control" placeholder="Confirm Password" required>
+        <input type="date" name="dob" class="form-control" required>
+
+        <button class="btn" name="submit">Register Now</button>
+
+        <p>Already have an account?
+            <a href="/login">Login Now</a>
+        </p>
+    </form>
+</div>
+
+</body>
+</html>

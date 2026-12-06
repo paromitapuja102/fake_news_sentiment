@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<style>
+  @keyframes color {
+    0%{
+      background-position :0 50%;
+    }
+    50%{
+     background-position :100% 50%;
+    }
+    100%{
+      background-position :0 50%;
+    }
+    
+  }
+  .btn{
+    all:unset;
+    font-size: 24px;
+    font-weight:bold;
+    margin-top:100px;
+    padding:14px 52px;
+    background:hsl(0,0%,0%);
+    color:white;
+    text-transform: uppercase;
+    position: relative;
+    border-radius: 100px;
+    cursor:pointer;
+
+  }
+  .btn::after{
+    content:" ";
+    z-index: -1;
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-color:#333;
+    left:0;
+    top:0;
+    border-radius:10px;
+  }  
+  .btn::before{
+    content:"";
+    background:linear-gradient(45deg,#FF0000,#FF7300,#FFFB00,#48FF00,#00FFD5,#002BFF,#FF00CB,#FF0000);
+    position:absolute;
+    top:-2px;
+    left:-2px;
+    background-size:600%;
+    z-index:-1;
+    width:calc(100% + 4px);
+    height:calc(100% + 4px);
+    filter:blur(8px);
+  }
+  .text-changer{
+    height: 40px;
+    padding:10px;
+    border-radius: 8px;
+    display:flex;
+    color:black;
+    font-family:"Poppins",sans-serif;
+    font-weight:500;
+    font-size:25px;
+    box-sizing:content-box;
+    }
+    .intro-text{
+      margin-top:-70px;
+      font-weight:bold;
+      font-size:60px;
+    }
+    .features{
+      overflow:hidden;
+      position:relative;
+    }
+    .role{
+      display:block;
+      height:100%;
+      font-weight:bold;
+      font-size:35px;
+      padding-left:6px;
+      color: blue;
+      animation: role-change 4s infinite;
+    }
+    @keyframes role-change {
+      15%{
+        transform: translateY(-102%);
+       }
+       30%{
+        transform: translateY(-200%);
+       }
+       40%{
+        transform: translateY(-400%);
+       }
+    }
+
+</style>
+      <body style="margin:0; padding:0; height:100vh;">
+    <div style="
+        height:100vh;
+        width:100%;
+         background: linear-gradient(45deg,#d2001a,#7462ff,#f48e21,#23d5ab);
+         background-size: 300% 300%;
+         animation: color 12s ease-in-out infinite;
+         display: flex;
+         justify-content: center; align-items: center;
+         --primary: 250 66% 61%;
+    ">
+    <div class="text-changer">
+      <h1 class="intro-text">Here We Go.....</h1>
+      <div class="features">
+        <span class="role">Admin</span>
+        <span class="role">Panel</span>
+
+      </div>
+
+    </div>
+    <button class="btn"><a href="/index">Start Checking</button>
+    <button class="btn"><a href="/addnews">Add News</button>
+      
+    </div>
+    
+</body>
+</html>
